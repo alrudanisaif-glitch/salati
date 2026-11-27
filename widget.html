@@ -84,6 +84,8 @@ const APP_URL = 'https://alrudanisaif-glitch.github.io/salati/';
 
 const NAMES = { fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء' };
 const P5 = ['fajr', 'dhuhr', 'asr', 'maghrib', 'isha'];
+// الآيفون بالعربي يقلب اتجاه الصفوف تلقائيًا (من اليمين لليسار)
+const RTL = (() => { try { return /^(ar|fa|ur|he)/.test(Device.language()); } catch (e) { return false; } })();
 const C = { bg1: new Color('#163424'), bg2: new Color('#0B1A13'), gold: new Color('#E4C77E'), gold2: new Color('#F1D898'), cream: new Color('#F6EFDD'), muted: new Color('#9DB0A3'), ink: new Color('#12281D') };
 const DHIKR = ['سبحان الله وبحمده', 'لا إله إلا الله', 'الحمد لله', 'الله أكبر', 'أستغفر الله وأتوب إليه', 'اللهم صلّ على محمد', 'لا حول ولا قوة إلا بالله', 'حسبي الله ونعم الوكيل'];
 
@@ -177,7 +179,7 @@ function moon(stack, size) {
   const s = SFSymbol.named('moon.stars.fill'); s.applyFont(Font.boldSystemFont(size));
   const i = stack.addImage(s.image); i.tintColor = C.gold; i.imageSize = new Size(size, size); return i;
 }
-function rightRow(parent) { const r = parent.addStack(); r.layoutHorizontally(); r.centerAlignContent(); r.addSpacer(); return r; }
+function rightRow(parent) { const r = parent.addStack(); r.layoutHorizontally(); r.centerAlignContent(); if (!RTL) r.addSpacer(); return r; }
 
 function build(A, c, family) {
   const n = nextInfo(A, c), now = new Date();
@@ -206,7 +208,8 @@ function build(A, c, family) {
 
   if (family === 'small') {
     const top = w.addStack(); top.layoutHorizontally(); top.centerAlignContent();
-    moon(top, 22); top.addSpacer(); txt(top, 'القادمة', Font.mediumSystemFont(12), C.muted);
+    if (RTL) { moon(top, 22); top.addSpacer(); txt(top, 'القادمة', Font.mediumSystemFont(12), C.muted); }
+    else { txt(top, 'القادمة', Font.mediumSystemFont(12), C.muted); top.addSpacer(); moon(top, 22); }
     w.addSpacer(4);
     const r1 = rightRow(w); txt(r1, n.name, Font.heavySystemFont(30), C.gold2);
     const r2 = rightRow(w); txt(r2, fmt(n.at), Font.semiboldSystemFont(15), C.cream);
@@ -218,24 +221,26 @@ function build(A, c, family) {
 
   // متوسط وكبير
   const head = w.addStack(); head.layoutHorizontally(); head.centerAlignContent();
-  const left = head.addStack(); left.layoutVertically();
-  timer(left, n.at, family === 'large' ? 34 : 30, C.cream);
-  txt(left, 'الوقت المتبقي', Font.mediumSystemFont(11), C.muted, 'left');
-  head.addSpacer();
-  const mid = head.addStack(); mid.layoutVertically();
-  const mr = rightRow(mid); txt(mr, 'الصلاة القادمة · ' + c.city, Font.mediumSystemFont(11), C.muted);
-  const mr2 = rightRow(mid); txt(mr2, fmt(n.at) + '  ', Font.semiboldSystemFont(14), C.cream); txt(mr2, n.name, Font.heavySystemFont(26), C.gold2);
-  head.addSpacer(8); moon(head, 32);
+  const addTimer = () => { const left = head.addStack(); left.layoutVertically();
+    timer(left, n.at, family === 'large' ? 34 : 30, C.cream); txt(left, 'الوقت المتبقي', Font.mediumSystemFont(11), C.muted, 'left'); };
+  const addName = () => { const mid = head.addStack(); mid.layoutVertically();
+    const mr = rightRow(mid); txt(mr, 'الصلاة القادمة · ' + c.city, Font.mediumSystemFont(11), C.muted);
+    const mr2 = rightRow(mid);
+    if (RTL) { txt(mr2, n.name, Font.heavySystemFont(26), C.gold2); txt(mr2, '  ' + fmt(n.at), Font.semiboldSystemFont(14), C.cream); }
+    else { txt(mr2, fmt(n.at) + '  ', Font.semiboldSystemFont(14), C.cream); txt(mr2, n.name, Font.heavySystemFont(26), C.gold2); } };
+  if (RTL) { moon(head, 32); head.addSpacer(8); addName(); head.addSpacer(); addTimer(); }
+  else { addTimer(); head.addSpacer(); addName(); head.addSpacer(8); moon(head, 32); }
   w.addSpacer(8); bar(w, frac, 290, 5); w.addSpacer(10);
 
-  const row = w.addStack(); row.layoutHorizontally(); row.spacing = 5;
-  for (const k of [...P5].reverse()) {           // من اليمين: الفجر أولًا
+  const row = w.addStack(); row.layoutHorizontally(); row.spacing = 5; row.addSpacer();
+  for (const k of RTL ? P5 : [...P5].reverse()) {           // الفجر دايمًا على اليمين
     const on = k === n.key, past = !on && n.times[k] < now;
     const cell = row.addStack(); cell.layoutVertically(); cell.centerAlignContent(); cell.setPadding(6, 2, 6, 2); cell.cornerRadius = 10; cell.size = new Size(55, 0);
     cell.backgroundColor = on ? C.gold : new Color('#FFFFFF', 0.06);
     const a = cell.addStack(); a.addSpacer(); txt(a, nameOf(k, n.day), Font.boldSystemFont(12), on ? C.ink : (past ? C.muted : C.cream), 'center'); a.addSpacer();
     const b = cell.addStack(); b.addSpacer(); txt(b, fmt(n.times[k]), Font.boldSystemFont(13), on ? C.ink : (past ? C.muted : C.gold2), 'center'); b.addSpacer();
   }
+  row.addSpacer();
 
   if (family === 'large') {
     w.addSpacer(12);
