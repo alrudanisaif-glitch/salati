@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1A13">
+<title>تحميل تذكير الصلاة</title>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root { --night: #0B1A13; --glass: rgba(27,58,42,.6); --line: rgba(212,175,94,.25); --gold: #D4AF5E; --gold-2: #F1D898; --cream: #F6EFDD; --ink: #12281D; --muted: #9DB0A3; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); background-image: radial-gradient(90% 40% at 70% -5%, rgba(212,175,94,.18), transparent 60%); color: var(--cream);
+  font-family: -apple-system, "Geeza Pro", "Segoe UI", Tahoma, sans-serif; line-height: 1.8;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.hero { display: flex; align-items: center; gap: 16px; }
+.hero img { width: 72px; height: 72px; border-radius: 18px; }
+h1 { margin: 0; font-size: 30px; color: var(--gold-2); line-height: 1.3; }
+.sub { color: var(--muted); font-size: 15px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.card { padding: 18px; border-radius: 20px; background: var(--glass); border: 1px solid var(--line); min-width: 0; }
+.card h2 { margin: 0 0 4px; font-size: 21px; color: var(--gold-2); display: flex; align-items: center; gap: 8px; }
+.card h2 svg { width: 24px; height: 24px; flex: none; }
+.btn { display: block; text-align: center; font: inherit; font-weight: 800; font-size: 18px; padding: 13px; border-radius: 14px; border: 0; text-decoration: none; margin: 12px 0 6px;
+  background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--ink); }
+.btn.alt { background: transparent; color: var(--gold-2); border: 1px solid var(--gold); font-size: 16px; }
+ol { margin: 6px 0 0; padding-inline-start: 22px; } li { margin: 4px 0; }
+b { color: var(--gold-2); }
+.note { font-size: 13.5px; color: var(--muted); }
+.feat { display: flex; flex-wrap: wrap; gap: 8px; }
+.feat span { font-size: 14px; padding: 4px 12px; border-radius: 99px; border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero"><img src="icon-192.png" alt=""><div><h1>تذكير الصلاة</h1><div class="sub">مجاني · بالعربي · بدون إعلانات</div></div></div>
+  <div class="feat"><span>مواقيت وتنبيهات</span><span>ودجت فوق كل النوافذ</span><span>الأذان</span><span>أذكار الصباح والمساء</span><span>صلواتي وتقرير أسبوعي</span><span>ورد القرآن</span><span>المسبحة</span><span>التقويم الهجري</span><span>القبلة</span><span>وضع الفصل</span></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2><svg viewBox="0 0 24 24" fill="#F1D898"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>ويندوز</h2>
+      <div class="note">برنامج كامل يشتغل مع تشغيل الجهاز · ويندوز 10 و11</div>
+      <a class="btn" href="download/PrayerReminder-Setup.exe" download>تحميل البرنامج (82 م.ب)</a>
+      <ol>
+        <li>افتح الملف بعد ما يكتمل التحميل.</li>
+        <li>إذا طلعت رسالة <b>«Windows protected your PC»</b> اضغط <b>More info</b> ثم <b>Run anyway</b> — تظهر لأن البرنامج مجاني وغير موقّع تجاريًا.</li>
+        <li>يتثبّت خلال ثوانٍ، ويفتح لك، ويظهر الودجت في زاوية الشاشة.</li>
+        <li>من <b>الإعدادات</b> اختر مدينتك واضغط حفظ.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2><svg viewBox="0 0 24 24" fill="#F1D898"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.7zM14.1 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg>ماك</h2>
+      <div class="note">تطبيق في شريط Dock بدون تحميل · macOS Sonoma أو أحدث</div>
+      <a class="btn" href="./">فتح التطبيق في Safari</a>
+      <ol>
+        <li>افتح الرابط في <b>Safari</b>.</li>
+        <li>من القائمة فوق: <b>ملف ← إضافة إلى Dock</b> (File ← Add to Dock).</li>
+        <li>يصير له أيقونة في Dock ويفتح في نافذة خاصة مثل أي تطبيق.</li>
+      </ol>
+      <p class="note">في Chrome على الماك أو ويندوز: اضغط أيقونة التثبيت في شريط العنوان، أو ⋮ ← «حفظ ومشاركة» ← «تثبيت الصفحة كتطبيق».</p>
+    </div>
+
+    <div class="card">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="#F1D898" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>الآيفون والأندرويد</h2>
+      <div class="note">يفتح من المتصفح ويضاف للشاشة الرئيسية</div>
+      <a class="btn" href="./">فتح التطبيق</a>
+      <a class="btn alt" href="widget.html">ويدجت الآيفون للشاشة الرئيسية</a>
+      <p class="note">على الآيفون: Safari ← زر المشاركة ← «إضافة إلى الشاشة الرئيسية». على الأندرويد: Chrome ← ⋮ ← «إضافة إلى الشاشة الرئيسية».</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
